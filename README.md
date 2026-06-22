@@ -102,11 +102,6 @@ campus-information-assistant/
 
 ## ⚙️ Instalasi
 
-Clone repository:
-
-```bash
-git clone https://github.com/username/campus-information-assistant.git
-
 cd campus-information-assistant
 ```
 
@@ -156,7 +151,7 @@ LANGCHAIN_API_KEY=YOUR_LANGSMITH_API_KEY
 LANGCHAIN_PROJECT=Campus-Information-Assistant
 ```
 
-> Jangan pernah mengunggah file `.env` yang berisi API key asli ke GitHub.
+>
 
 ---
 
@@ -230,14 +225,4 @@ Project ini memenuhi ketentuan UAS:
 
 ---
 
-## 👨‍💻 Pengembang
 
-Nama: [Isi Nama Kamu]
-
-NIM: [Isi NIM Kamu]
-
-Mata Kuliah: Natural Language Processing
-
-Universitas: [Isi Nama Universitas]
-
-Tahun: 2026
