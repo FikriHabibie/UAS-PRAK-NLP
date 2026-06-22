@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Information Assistant</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:radial-gradient(circle at top left,#0ea5e9,#0f172a 65%);
+            padding:20px;
+        }
+
+        .chat-container{
+            width:560px;
+            height:720px;
+            background:rgba(255,255,255,.96);
+            border-radius:24px;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            box-shadow:0 20px 60px rgba(0,0,0,.35);
+        }
+
+        .chat-header{
+            background:linear-gradient(135deg,#0284c7,#0369a1);
+            color:white;
+            padding:24px;
+        }
+
+        .chat-header h2{
+            font-size:24px;
+            margin-bottom:6px;
+        }
+
+        .chat-header p{
+            font-size:14px;
+            opacity:.9;
+        }
+
+        .chat-box{
+            flex:1;
+            padding:20px;
+            overflow-y:auto;
+            display:flex;
+            flex-direction:column;
+            gap:14px;
+            background:#f8fafc;
+        }
+
+        .message{
+            max-width:80%;
+            padding:14px 18px;
+            border-radius:18px;
+            line-height:1.6;
+            white-space:pre-wrap;
+            word-wrap:break-word;
+        }
+
+        .user-msg{
+            align-self:flex-end;
+            background:#0284c7;
+            color:white;
+            border-bottom-right-radius:4px;
+        }
+
+        .bot-msg{
+            align-self:flex-start;
+            background:white;
+            color:#1e293b;
+            border:1px solid #e2e8f0;
+            border-bottom-left-radius:4px;
+        }
+
+        .loading-msg{
+            align-self:flex-start;
+            background:#e0f2fe;
+            color:#0369a1;
+            border:1px dashed #7dd3fc;
+            font-style:italic;
+        }
+
+        .suggestion-box{
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+            margin-top:16px;
+        }
+
+        .suggestion{
+            border:none;
+            background:#e0f2fe;
+            color:#075985;
+            padding:10px 14px;
+            border-radius:20px;
+            cursor:pointer;
+            font-size:13px;
+            transition:.2s;
+        }
+
+        .suggestion:hover{
+            background:#bae6fd;
+        }
+
+        .input-area{
+            display:flex;
+            gap:12px;
+            padding:18px;
+            border-top:1px solid #e2e8f0;
+            background:white;
+        }
+
+        .input-area input{
+            flex:1;
+            padding:14px 18px;
+            border:1px solid #cbd5e1;
+            border-radius:14px;
+            outline:none;
+            font-size:15px;
+        }
+
+        .input-area input:focus{
+            border-color:#0284c7;
+            box-shadow:0 0 0 4px rgba(2,132,199,.15);
+        }
+
+        .input-area button{
+            border:none;
+            background:#0284c7;
+            color:white;
+            padding:0 24px;
+            border-radius:14px;
+            cursor:pointer;
+            font-weight:600;
+            transition:.2s;
+        }
+
+        .input-area button:hover{
+            background:#0369a1;
+        }
+
+        @media(max-width:640px){
+
+            .chat-container{
+                width:100%;
+                height:100vh;
+                border-radius:0;
+            }
+
+            body{
+                padding:0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2>🎓 Campus Information Assistant</h2>
+        <p>Asisten Virtual Informasi Akademik Kampus</p>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="message bot-msg">
+Halo! Saya siap membantu informasi akademik kampus.
+
+Silakan pilih salah satu pertanyaan berikut atau ketik pertanyaan Anda sendiri.
+
+<div class="suggestion-box">
+    <button class="suggestion">Bagaimana cara mengisi KRS?</button>
+
+    <button class="suggestion">Apa syarat mendapatkan beasiswa?</button>
+
+    <button class="suggestion">Kapan jadwal pembayaran UKT?</button>
+
+    <button class="suggestion">Bagaimana prosedur cuti akademik?</button>
+
+    <button class="suggestion">Apa itu program MBKM?</button>
+
+    <button class="suggestion">Apa syarat mengikuti wisuda?</button>
+</div>
+
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Tanyakan informasi kampus..."
+            autocomplete="off"
+        >
+
+        <button id="sendBtn">
+            Kirim
+        </button>
+
+    </div>
+
+</div>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
